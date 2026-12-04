@@ -4,9 +4,11 @@ from collections import Counter
 from copy import deepcopy
 from urllib.parse import urlsplit, urlunsplit
 
-CATALOG_VERSION = 9
+CATALOG_VERSION = 10
 SET_ID = "pokemon-tcg-30th-celebration"
 SET_NAME = "Pokémon TCG: 30th Celebration"
+LORCANA_SET_ID = "lorcana-into-the-inkdark"
+LORCANA_SET_NAME = "Disney Lorcana: Into the Inkdark"
 
 # Official product families from The Pokémon Company's 30th Celebration
 # product showcase (30 June 2026). The catalog intentionally contains only
@@ -87,6 +89,26 @@ def _match_text(value):
 def contains_non_pokemon_franchise(title, url=""):
     context = compact_text(f"{title} {url}")
     return any(marker in context for marker in NON_POKEMON_MARKERS)
+
+
+def classify_lorcana_product(title, url=""):
+    text = _match_text(f"{title} {url}")
+    if not re.search(r"\\binto[ -]the[ -]inkdark\\b", text):
+        return None
+    if not re.search(r"\\bcollector[ -]booster\\b", text):
+        return None
+    if re.search(r"\\b(?:display|box)\\b|\\b12\\s*(?:boosters?|packs?)\\b", text):
+        return {"id": "COLLECTOR_BOOSTER_BOX", "name": "Collector Booster Box"}
+    if re.search(r"\\b(?:pack|single|1\\s*booster)\\b", text):
+        return {"id": "COLLECTOR_BOOSTER_PACK", "name": "Collector Booster Pack"}
+    # Retailer product pages commonly omit the word "pack" for a single booster.
+    if re.search(r"\\bcollector[ -]booster\\b", _match_text(title)) and not re.search(r"\\b(?:case|display|box)\\b", text):
+        return {"id": "COLLECTOR_BOOSTER_PACK", "name": "Collector Booster Pack"}
+    return None
+
+
+def looks_like_lorcana_target(text):
+    return classify_lorcana_product(text) is not None
 
 
 def detect_language(title, url=""):
@@ -196,6 +218,13 @@ def is_target_standalone_product(title, url=""):
 
 
 def candidate_allowed(title, url="", page_text=""):
+    lorcana = classify_lorcana_product(title, url)
+    if lorcana:
+        language = detect_language(title, url)
+        if language != "EN":
+            return False
+        language_detail = re.search(r"\\b(?:sprache|language|taal|jezyk)\\s*[:\\-]\\s*([^|;\\n]{1,35})", compact_text(page_text))
+        return not language_detail or detect_language(language_detail.group(1)) == "EN"
     if contains_non_pokemon_franchise(title, url):
         return False
     if detect_language(title, url) != "EN":
@@ -303,6 +332,21 @@ def detect_official_variant(product_id, title):
 
 
 def canonical_identity(title, url=""):
+    lorcana_item = classify_lorcana_product(title, url)
+    if lorcana_item:
+        packaging, quantity = detect_packaging(title)
+        if lorcana_item["id"] == "COLLECTOR_BOOSTER_BOX":
+            packaging, quantity = "DISPLAY", 12
+        return {
+            "canonical_id": f"lorcana-inkdark-{lorcana_item['id'].lower().replace('_', '-')}",
+            "canonical_title": f"{LORCANA_SET_NAME} – {lorcana_item['name']}",
+            "franchise": "LORCANA", "set_id": LORCANA_SET_ID,
+            "set_name": LORCANA_SET_NAME, "language": detect_language(title, url),
+            "product_type": lorcana_item["id"], "official_product": True,
+            "official_product_id": lorcana_item["id"], "official_product_name": lorcana_item["name"],
+            "official_variant": "STANDARD", "packaging": packaging, "pack_quantity": quantity,
+            "identity_core": "standard", "sealed": True, "catalog_version": CATALOG_VERSION,
+        }
     item = classify_official_product(title, url)
     product_type = item["id"] if item else "OTHER"
     product_name = item["name"] if item else "Nicht offiziell zugeordnet"
@@ -340,6 +384,10 @@ def rejection_reason(product):
         return "invalid product"
     title = str(product.get("title") or "")
     url = str(product.get("url") or "")
+    if classify_lorcana_product(title, url):
+        if detect_language(title, url) != "EN":
+            return f"non-English product language: {detect_language(title, url)}"
+        return ""
     if contains_non_pokemon_franchise(title, url):
         return "explicit non-Pokémon franchise marker"
     language = detect_language(title, url)
@@ -422,9 +470,9 @@ def build_catalog(products):
         catalog[canonical_id] = {
             "canonical_id": canonical_id,
             "canonical_title": exemplar.get("canonical_title", ""),
-            "franchise": "POKEMON",
-            "set_id": SET_ID,
-            "set_name": SET_NAME,
+            "franchise": exemplar.get("franchise", "POKEMON"),
+            "set_id": exemplar.get("set_id", SET_ID),
+            "set_name": exemplar.get("set_name", SET_NAME),
             "language": exemplar.get("language", "EN"),
             "product_type": exemplar.get("product_type", "OTHER"),
             "official_product": True,
