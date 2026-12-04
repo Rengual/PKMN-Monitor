@@ -4,7 +4,7 @@ from collections import Counter
 from copy import deepcopy
 from urllib.parse import urlsplit, urlunsplit
 
-CATALOG_VERSION = 10
+CATALOG_VERSION = 11
 SET_ID = "pokemon-tcg-30th-celebration"
 SET_NAME = "Pokémon TCG: 30th Celebration"
 LORCANA_SET_ID = "lorcana-into-the-inkdark"
@@ -220,14 +220,9 @@ def is_target_standalone_product(title, url=""):
 def candidate_allowed(title, url="", page_text=""):
     lorcana = classify_lorcana_product(title, url)
     if lorcana:
-        language = detect_language(title, url)
-        if language != "EN":
-            return False
-        language_context = compact_text(f"{title} {page_text}")
-        if re.search(r"\b(?:german|deutsch|deutsche ausgabe|german edition|sammlerbooster deutsch)\b", language_context):
-            return False
-        language_detail = re.search(r"\b(?:sprache|language|taal|jezyk)\s*[:\-]\s*([^|;\n]{1,35})", language_context)
-        return not language_detail or detect_language(language_detail.group(1)) == "EN"
+        # Into the Inkdark Collector Boosters are English-only; do not apply
+        # Pokémon's language heuristics to Lorcana listings.
+        return True
     if contains_non_pokemon_franchise(title, url):
         return False
     if detect_language(title, url) != "EN":
@@ -344,7 +339,7 @@ def canonical_identity(title, url=""):
             "canonical_id": f"lorcana-inkdark-{lorcana_item['id'].lower().replace('_', '-')}",
             "canonical_title": f"{LORCANA_SET_NAME} – {lorcana_item['name']}",
             "franchise": "LORCANA", "set_id": LORCANA_SET_ID,
-            "set_name": LORCANA_SET_NAME, "language": detect_language(title, url),
+            "set_name": LORCANA_SET_NAME, "language": "EN",
             "product_type": lorcana_item["id"], "official_product": True,
             "official_product_id": lorcana_item["id"], "official_product_name": lorcana_item["name"],
             "official_variant": "STANDARD", "packaging": packaging, "pack_quantity": quantity,
@@ -388,8 +383,6 @@ def rejection_reason(product):
     title = str(product.get("title") or "")
     url = str(product.get("url") or "")
     if classify_lorcana_product(title, url):
-        if detect_language(title, url) != "EN":
-            return f"non-English product language: {detect_language(title, url)}"
         return ""
     if contains_non_pokemon_franchise(title, url):
         return "explicit non-Pokémon franchise marker"
