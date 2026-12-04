@@ -240,7 +240,7 @@ def discover(shop, session=None):
     elif "/search" in discovery_path and re.search(r"[?&]q=", shop.get("discovery", ""), re.I):
         lorcana_search_url = re.sub(
             r"([?&]q=)[^&]*",
-            r"\\1Into%20the%20Inkdark",
+            r"\1Into%20the%20Inkdark",
             urljoin(shop["base"], shop["discovery"]),
             count=1,
             flags=re.I,
