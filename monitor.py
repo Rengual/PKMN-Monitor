@@ -133,6 +133,10 @@ def _looks_target(text):
     return bool(re.search(r"ultra[- ]?premium|\bupc\b|elite trainer box|\betb\b|top[- ]trainer[- ]box|pokemon center.*(?:etb|elite trainer)|\bbooster[ -]?bundle\b", text))
 
 
+def _looks_monitored(text):
+    return (_looks_30th(text) and _looks_target(text)) or product_catalog.looks_like_lorcana_target(text)
+
+
 def _product_heading(soup):
     headings = soup.find_all("h1")
     for heading in headings:
@@ -146,7 +150,7 @@ def _page_title(soup):
     heading = _product_heading(soup)
     if heading:
         text = heading.get_text(" ", strip=True)
-        if _looks_30th(text) and _looks_target(text):
+        if _looks_monitored(text):
             return text
     # Some themes have no h1 and truncate og:title to ~70 characters.
     names = [obj.get("name", "") for root in _json_ld_objects(soup)
