@@ -229,6 +229,39 @@ def discover(shop, session=None):
         title = " ".join(a.stripped_strings).strip() or a.get("aria-label", "") or a.get("title", "")
         found.setdefault(clean, title)
 
+    # Lorcana uses a separate set name from the Pokémon search. For Shopify
+    # stores, query the standard storefront search endpoint as a second,
+    # independent discovery page. A failed optional search must not mark the
+    # retailer itself as failed.
+    discovery_path = urlparse(shop.get("discovery", "")).path.lower()
+    lorcana_search_url = ""
+    if "/collections/" in discovery_path:
+        lorcana_search_url = urljoin(shop["base"], "/search?q=Into%20the%20Inkdark")
+    elif "/search" in discovery_path and re.search(r"[?&]q=", shop.get("discovery", ""), re.I):
+        lorcana_search_url = re.sub(
+            r"([?&]q=)[^&]*",
+            r"\\1Into%20the%20Inkdark",
+            urljoin(shop["base"], shop["discovery"]),
+            count=1,
+            flags=re.I,
+        )
+    if lorcana_search_url and lorcana_search_url != response.url:
+        try:
+            extra_response, _ = fetch(lorcana_search_url, session=session)
+            extra_soup = BeautifulSoup(extra_response.text, "html.parser")
+            for link in extra_soup.find_all("a", href=True):
+                absolute = urljoin(extra_response.url, link.get("href", ""))
+                host = urlparse(absolute).netloc.lower().removeprefix("www.")
+                if host != base_host:
+                    continue
+                context = _anchor_context(link, absolute)
+                if _looks_monitored(context):
+                    clean = _clean_url(absolute)
+                    title = " ".join(link.stripped_strings).strip() or link.get("aria-label", "") or link.get("title", "")
+                    found.setdefault(clean, title)
+        except Exception as exc:
+            print(f"[{shop['name']}] optionale Lorcana-Suche übersprungen | {exc}", flush=True)
+
     # Explicit, verified product paths supplement JS-rendered category listings.
     # This is still the same direct shop request path, without fallback/worker.
     for seed in shop.get("product_urls", ()):
