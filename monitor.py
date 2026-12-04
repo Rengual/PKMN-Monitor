@@ -137,7 +137,7 @@ def _product_heading(soup):
     headings = soup.find_all("h1")
     for heading in headings:
         text = heading.get_text(" ", strip=True)
-        if _looks_30th(text) and _looks_target(text):
+        if _looks_monitored(text):
             return heading
     return headings[0] if headings else None
 
@@ -209,7 +209,7 @@ def discover(shop, session=None):
 
     current_title = _page_title(soup)
     current_context = f"{current_title} {response.url}"
-    if _looks_30th(current_context):
+    if _looks_monitored(current_context):
         found[_clean_url(response.url)] = current_title
 
     for a in soup.find_all("a", href=True):
@@ -219,7 +219,7 @@ def discover(shop, session=None):
         if host != base_host:
             continue
         context = _anchor_context(a, absolute)
-        if not _looks_30th(context):
+        if not _looks_monitored(context):
             continue
         clean = _clean_url(absolute)
         title = " ".join(a.stripped_strings).strip() or a.get("aria-label", "") or a.get("title", "")
@@ -703,7 +703,7 @@ def inspect_product(shop, url, link_title, session=None):
     soup = BeautifulSoup(response.text, "html.parser")
     title = _page_title(soup) or link_title
     page_text = " ".join(soup.stripped_strings)
-    if not _looks_30th(f"{title} {url}") and not product_catalog._has_30th_marker(title, url, page_text):
+    if not _looks_monitored(f"{title} {url} {page_text}"):
         return None, elapsed_ms
     primary_text = _primary_product_context(soup, title)
     if not product_catalog.candidate_allowed(title, url=url, page_text=primary_text):
@@ -826,14 +826,14 @@ def notify_changes(old_products, current_products):
             continue
 
         shop = str(product.get("shop") or product.get("shop_id") or "Shop")
-        product_title = str(product.get("title") or "Pokémon 30th Produkt")
+        product_title = str(product.get("title") or "TCG Produkt")
         details = " | ".join(changes)
         message = f"{shop}\n{product_title}\n{details}"
         if new_price and not any(change.startswith("Preis") for change in changes):
             message += f"\nPreis: {_price_label(product, new_price)}"
 
         try:
-            send_ntfy("Pokemon 30th Monitor", message, click_url=product.get("url") or url)
+            send_ntfy("TCG Monitor", message, click_url=product.get("url") or url)
             sent += 1
         except Exception as exc:
             print(f"NTFY FEHLER | {shop} | {exc}", flush=True)
@@ -868,7 +868,7 @@ def process_shop(shop, old_shop, known_urls):
         def check_link(item):
             url, link_title = item
             # Klar ausgeschlossene Treffer benötigen keinen Detailabruf.
-            if (link_title and _looks_30th(link_title) and _looks_target(link_title)
+            if (link_title and _looks_monitored(f"{link_title} {url}")
                     and not product_catalog.candidate_allowed(link_title, url=url)):
                 return url, None, 0, None
             request_started = time.monotonic()
@@ -888,7 +888,7 @@ def process_shop(shop, old_shop, known_urls):
                 elapsed = int((time.monotonic() - request_started) * 1000)
                 return url, None, elapsed, exc
 
-        # Alle gefundenen 30th-Kandidaten parallel prüfen. Die begrenzte
+        # Alle gefundenen Pokémon-/Lorcana-Kandidaten parallel prüfen. Die begrenzte
         # Workerzahl verhindert unkontrolliert viele Requests an einen Händler.
         product_workers = 1 if shop["id"] in SERIAL_PRODUCT_SHOPS else MAX_PRODUCT_WORKERS
         with ThreadPoolExecutor(max_workers=min(product_workers, max(1, len(links)))) as pool:
