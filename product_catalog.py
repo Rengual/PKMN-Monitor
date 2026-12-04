@@ -223,7 +223,10 @@ def candidate_allowed(title, url="", page_text=""):
         language = detect_language(title, url)
         if language != "EN":
             return False
-        language_detail = re.search(r"\b(?:sprache|language|taal|jezyk)\s*[:\-]\s*([^|;\n]{1,35})", compact_text(page_text))
+        language_context = compact_text(f"{title} {page_text}")
+        if re.search(r"\b(?:german|deutsch|deutsche ausgabe|german edition|sammlerbooster deutsch)\b", language_context):
+            return False
+        language_detail = re.search(r"\b(?:sprache|language|taal|jezyk)\s*[:\-]\s*([^|;\n]{1,35})", language_context)
         return not language_detail or detect_language(language_detail.group(1)) == "EN"
     if contains_non_pokemon_franchise(title, url):
         return False
@@ -530,7 +533,7 @@ def enrich_status(status):
     status["catalog_meta"] = {
         "version": CATALOG_VERSION,
         "official_whitelist": True,
-        "official_family_count": len(OFFICIAL_PRODUCTS),
+        "official_family_count": len(OFFICIAL_PRODUCTS) + 2,
         "official_families_present": len(status["catalog"]),
         "listings": len(products),
         "canonical_products": len(status["catalog"]),
