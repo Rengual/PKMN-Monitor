@@ -93,16 +93,16 @@ def contains_non_pokemon_franchise(title, url=""):
 
 def classify_lorcana_product(title, url=""):
     text = _match_text(f"{title} {url}")
-    if not re.search(r"\\binto[ -]the[ -]inkdark\\b", text):
+    if not re.search(r"\binto[ -]the[ -]inkdark\b", text):
         return None
-    if not re.search(r"\\bcollector[ -]booster\\b", text):
+    if not re.search(r"\bcollector[ -]booster\b", text):
         return None
-    if re.search(r"\\b(?:display|box)\\b|\\b12\\s*(?:boosters?|packs?)\\b", text):
+    if re.search(r"\b(?:display|box)\b|\b12\s*(?:boosters?|packs?)\b", text):
         return {"id": "COLLECTOR_BOOSTER_BOX", "name": "Collector Booster Box"}
-    if re.search(r"\\b(?:pack|single|1\\s*booster)\\b", text):
+    if re.search(r"\b(?:pack|single|1\s*booster)\b", text):
         return {"id": "COLLECTOR_BOOSTER_PACK", "name": "Collector Booster Pack"}
     # Retailer product pages commonly omit the word "pack" for a single booster.
-    if re.search(r"\\bcollector[ -]booster\\b", _match_text(title)) and not re.search(r"\\b(?:case|display|box)\\b", text):
+    if re.search(r"\bcollector[ -]booster\b", _match_text(title)) and not re.search(r"\b(?:case|display|box)\b", text):
         return {"id": "COLLECTOR_BOOSTER_PACK", "name": "Collector Booster Pack"}
     return None
 
@@ -223,7 +223,7 @@ def candidate_allowed(title, url="", page_text=""):
         language = detect_language(title, url)
         if language != "EN":
             return False
-        language_detail = re.search(r"\\b(?:sprache|language|taal|jezyk)\\s*[:\\-]\\s*([^|;\\n]{1,35})", compact_text(page_text))
+        language_detail = re.search(r"\b(?:sprache|language|taal|jezyk)\s*[:\-]\s*([^|;\n]{1,35})", compact_text(page_text))
         return not language_detail or detect_language(language_detail.group(1)) == "EN"
     if contains_non_pokemon_franchise(title, url):
         return False
