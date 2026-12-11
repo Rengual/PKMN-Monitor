@@ -4,7 +4,7 @@ from collections import Counter
 from copy import deepcopy
 from urllib.parse import urlsplit, urlunsplit
 
-CATALOG_VERSION = 11
+CATALOG_VERSION = 12
 SET_ID = "pokemon-tcg-30th-celebration"
 SET_NAME = "Pokémon TCG: 30th Celebration"
 LORCANA_SET_ID = "lorcana-into-the-inkdark"
@@ -109,6 +109,26 @@ def classify_lorcana_product(title, url=""):
 
 def looks_like_lorcana_target(text):
     return classify_lorcana_product(text) is not None
+
+
+
+def classify_onepiece_product(title, url=""):
+    text = _match_text(f"{title} {url}")
+    if not re.search(r"\\b(?:one[ -]?piece|opcg)\\b", text):
+        return None
+    if not re.search(r"\\bpeb[ -]?0?1\\b", text):
+        return None
+    if not re.search(r"\\b(?:premium[ -]?extra[ -]?booster|peb[ -]?01)\\b", text):
+        return None
+    if re.search(r"\\b(?:case|master[ -]?case|karton)\\b", text):
+        return {"id": "PREMIUM_EXTRA_BOOSTER_DISPLAY", "name": "Premium Extra Booster Display"}
+    if re.search(r"\\b(?:display|booster[ -]?box|box|12\\s*packs?)\\b", text):
+        return {"id": "PREMIUM_EXTRA_BOOSTER_DISPLAY", "name": "Premium Extra Booster Display"}
+    return {"id": "PREMIUM_EXTRA_BOOSTER_PACK", "name": "Premium Extra Booster Pack"}
+
+
+def looks_like_onepiece_target(text):
+    return classify_onepiece_product(text) is not None
 
 
 def detect_language(title, url=""):
@@ -219,6 +239,9 @@ def is_target_standalone_product(title, url=""):
 
 def candidate_allowed(title, url="", page_text=""):
     lorcana = classify_lorcana_product(title, url)
+    onepiece = classify_onepiece_product(title, url)
+    if onepiece:
+        return detect_language(title, url) == "EN"
     if lorcana:
         # Into the Inkdark Collector Boosters are English-only; do not apply
         # Pokémon's language heuristics to Lorcana listings.
@@ -331,6 +354,23 @@ def detect_official_variant(product_id, title):
 
 def canonical_identity(title, url=""):
     lorcana_item = classify_lorcana_product(title, url)
+    onepiece_item = classify_onepiece_product(title, url)
+    if onepiece_item:
+        packaging, quantity = detect_packaging(title)
+        if onepiece_item["id"] == "PREMIUM_EXTRA_BOOSTER_DISPLAY":
+            packaging = "CASE" if re.search(r"\\b(?:case|master[ -]?case|karton)\\b", _match_text(title)) else "DISPLAY"
+            quantity = quantity or (12 if packaging == "DISPLAY" else 0)
+        return {
+            "canonical_id": f"onepiece-peb-01-{onepiece_item['id'].lower().replace('_', '-')}",
+            "canonical_title": f"One Piece Card Game: PEB-01 – {onepiece_item['name']}",
+            "franchise": "ONE_PIECE", "set_id": "one-piece-peb-01",
+            "set_name": "One Piece Card Game: PEB-01 Premium Extra Booster",
+            "language": "EN", "product_type": onepiece_item["id"],
+            "official_product": True, "official_product_id": onepiece_item["id"],
+            "official_product_name": onepiece_item["name"], "official_variant": "STANDARD",
+            "packaging": packaging, "pack_quantity": quantity, "identity_core": "standard",
+            "sealed": True, "catalog_version": CATALOG_VERSION,
+        }
     if lorcana_item:
         packaging, quantity = detect_packaging(title)
         if lorcana_item["id"] == "COLLECTOR_BOOSTER_BOX":
@@ -384,6 +424,9 @@ def rejection_reason(product):
     url = str(product.get("url") or "")
     if classify_lorcana_product(title, url):
         return ""
+    if classify_onepiece_product(title, url):
+        language = detect_language(title, url)
+        return "" if language == "EN" else f"non-English product language: {language}"
     if contains_non_pokemon_franchise(title, url):
         return "explicit non-Pokémon franchise marker"
     language = detect_language(title, url)
