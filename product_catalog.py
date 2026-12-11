@@ -569,7 +569,7 @@ def enrich_status(status):
     status["catalog_meta"] = {
         "version": CATALOG_VERSION,
         "official_whitelist": True,
-        "official_family_count": len(OFFICIAL_PRODUCTS) + 2,
+        "official_family_count": len(OFFICIAL_PRODUCTS) + 4,
         "official_families_present": len(status["catalog"]),
         "listings": len(products),
         "canonical_products": len(status["catalog"]),
