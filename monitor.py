@@ -55,7 +55,7 @@ DISCOVERY_TIMEOUTS = {
     "lotticards": (5, 8),
     "goblinsgnomes": (5, 20),
 }
-DETECTION_VERSION = 5
+DETECTION_VERSION = 6
 
 DISCOVERY_OVERRIDES = {
     "imperialcards": "/collections/all",
@@ -134,7 +134,9 @@ def _looks_target(text):
 
 
 def _looks_monitored(text):
-    return (_looks_30th(text) and _looks_target(text)) or product_catalog.looks_like_lorcana_target(text)
+    return ((_looks_30th(text) and _looks_target(text))
+            or product_catalog.looks_like_lorcana_target(text)
+            or product_catalog.looks_like_onepiece_target(text))
 
 
 def _product_heading(soup):
@@ -261,6 +263,35 @@ def discover(shop, session=None):
                     found.setdefault(clean, title)
         except Exception as exc:
             print(f"[{shop['name']}] optionale Lorcana-Suche übersprungen | {exc}", flush=True)
+
+    # One Piece PEB-01 is another independent set search for Shopify shops.
+    onepiece_search_url = ""
+    if "/collections/" in discovery_path:
+        onepiece_search_url = urljoin(shop["base"], "/search?q=PEB-01")
+    elif "/search" in discovery_path and re.search(r"[?&]q=", shop.get("discovery", ""), re.I):
+        onepiece_search_url = re.sub(
+            r"([?&]q=)[^&]*",
+            r"\\1PEB-01",
+            urljoin(shop["base"], shop["discovery"]),
+            count=1,
+            flags=re.I,
+        )
+    if onepiece_search_url and onepiece_search_url != response.url:
+        try:
+            extra_response, _ = fetch(onepiece_search_url, session=session)
+            extra_soup = BeautifulSoup(extra_response.text, "html.parser")
+            for link in extra_soup.find_all("a", href=True):
+                absolute = urljoin(extra_response.url, link.get("href", ""))
+                host = urlparse(absolute).netloc.lower().removeprefix("www.")
+                if host != base_host:
+                    continue
+                context = _anchor_context(link, absolute)
+                if _looks_monitored(context):
+                    clean = _clean_url(absolute)
+                    title = " ".join(link.stripped_strings).strip() or link.get("aria-label", "") or link.get("title", "")
+                    found.setdefault(clean, title)
+        except Exception as exc:
+            print(f"[{shop['name']}] optionale One-Piece-Suche übersprungen | {exc}", flush=True)
 
     # Explicit, verified product paths supplement JS-rendered category listings.
     # This is still the same direct shop request path, without fallback/worker.
