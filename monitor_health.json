@@ -2,15 +2,15 @@
   "health": "DEGRADED",
   "mode": "baseline",
   "total_shops": 169,
-  "successful_shops": 142,
-  "failed_shops": 27,
+  "successful_shops": 100,
+  "failed_shops": 69,
   "products": 161,
-  "duration_ms": 74950,
+  "duration_ms": 63592,
   "quality": {
     "listings": 161,
     "states": {
-      "IN_STOCK": 56,
-      "OUT_OF_STOCK": 76,
+      "IN_STOCK": 57,
+      "OUT_OF_STOCK": 75,
       "PREORDER": 20,
       "UNKNOWN": 9
     },
@@ -53,14 +53,34 @@
       "error": "403 Client Error: Forbidden for url: https://www.duo-shop.de/produkte/spielzeug/sammelkarten/"
     },
     {
-      "id": "kaufland",
-      "name": "Kaufland",
-      "error": "403 Client Error: Forbidden for url: https://www.kaufland.de/product/573179383/"
+      "id": "pokestop",
+      "name": "PokeStop",
+      "error": "429 Client Error: Too Many Requests for url: https://poke-stop.eu/"
     },
     {
-      "id": "keepseven",
-      "name": "KEEPSEVEN",
-      "error": "429 Client Error: Too Many Requests for url: https://keepseven.de/"
+      "id": "spieles",
+      "name": "spiel-es.de",
+      "error": "1/4 Produktseiten fehlgeschlagen: https://spiel-es.de/collections/pokemon-30-jahre: 429 Client Error: Too Many Requests for url: https://spiel-es.de/collections/pokemon-30-jahre"
+    },
+    {
+      "id": "pokebrixx",
+      "name": "Poke Brixx",
+      "error": "429 Client Error: Too Many Requests for url: https://pokebrixx.de/collections/pokemon"
+    },
+    {
+      "id": "yonkotcg",
+      "name": "YONKO TCG",
+      "error": "429 Client Error: Too Many Requests for url: https://yonko-tcg.de/collections/pokemon-pre-order"
+    },
+    {
+      "id": "pruckiscards",
+      "name": "Prueckis Cards",
+      "error": "429 Client Error: Too Many Requests for url: https://pruckis.de/search?q=30th&type=product"
+    },
+    {
+      "id": "ccncards",
+      "name": "CCN Cards",
+      "error": "429 Client Error: Too Many Requests for url: https://www.ccncards.de/pages/pokemon"
     },
     {
       "id": "nettoonline",
@@ -68,9 +88,29 @@
       "error": "403 Client Error: Forbidden for url: https://www.netto-online.de/pokemon-tcg-30th-anniversary-celebration-elite-trainer-box-englisch/p-3203254000"
     },
     {
-      "id": "bbspiele",
-      "name": "BB-Spiele",
-      "error": "1/1 Produktseiten fehlgeschlagen: https://www.bb-spiele.de/pokemonspezial/pokemon-30th-celebration-elite-trainer-box-en: 404 Client Error: Not Found for url: https://www.bb-spiele.de/pokemonspezial/pokemon-30th-celebration-elite-trainer-box-en"
+      "id": "kaufland",
+      "name": "Kaufland",
+      "error": "403 Client Error: Forbidden for url: https://www.kaufland.de/product/573179383/"
+    },
+    {
+      "id": "akashicards",
+      "name": "Akashi Cards",
+      "error": "429 Client Error: Too Many Requests for url: https://akashicards.de/collections/pokemon-en"
+    },
+    {
+      "id": "pokeprinz",
+      "name": "PokéPrinz",
+      "error": "429 Client Error: Too Many Requests for url: https://pokeprinz.de/en/collections/englisch"
+    },
+    {
+      "id": "bayoupokefamily",
+      "name": "BayouPokeFamily",
+      "error": "429 Client Error: Too Many Requests for url: https://bayoupokefamily.com/collections/englisch"
+    },
+    {
+      "id": "kleineskarussell",
+      "name": "Kleines Karussell",
+      "error": "429 Client Error: Too Many Requests for url: https://www.kleineskarussell.de/collections/pokemon"
     },
     {
       "id": "krakencards",
@@ -78,19 +118,39 @@
       "error": "403 Client Error: Forbidden for url: https://krakencards.eu/de/products"
     },
     {
-      "id": "bayoupokefamily",
-      "name": "BayouPokeFamily",
-      "error": "1/6 Produktseiten fehlgeschlagen: https://bayoupokefamily.com/products/vorbestellung-bundle-pokemon-30th-celebration-ultra-premium-collection-umbreon-booster-bundle: 404 Client Error: Not Found for url: https://bayoupokefamily.com/products/vorbestellung-bundle-pokemon-30th-celebration-ultra-premium-collection-umbreon-booster-bundle"
-    },
-    {
       "id": "sealedcardzz",
       "name": "SealedCardzz",
-      "error": "1/9 Produktseiten fehlgeschlagen: https://sealedcardzz.com/products/pokemon-30th-celebration-elite-trainer-box-etb-en-small-cut-in-foil: 404 Client Error: Not Found for url: https://sealedcardzz.com/products/pokemon-30th-celebration-elite-trainer-box-etb-en-small-cut-in-foil"
+      "error": "429 Client Error: Too Many Requests for url: https://sealedcardzz.com/collections/pokemon-elite-trainer-boxen"
     },
     {
-      "id": "amazingtoys",
-      "name": "AMAZINGTOYS",
-      "error": "403 Client Error: Forbidden for url: https://amazingtoys.ch/Neu/Sammelkarten/"
+      "id": "kingbreaktcg",
+      "name": "KingBreakTCG",
+      "error": "429 Client Error: Too Many Requests for url: https://kingbreaktcg.com/collections/pokemon-displays-eng"
+    },
+    {
+      "id": "mentastore",
+      "name": "Mentastore",
+      "error": "429 Client Error: Too Many Requests for url: https://www.mentastore.com/de/search?q=30th"
+    },
+    {
+      "id": "pokecado",
+      "name": "Pokécado",
+      "error": "429 Client Error: Too Many Requests for url: https://www.pokecado.ch/collections/30th-celebration-kollektion-pokemon-tcg"
+    },
+    {
+      "id": "bbspiele",
+      "name": "BB-Spiele",
+      "error": "1/1 Produktseiten fehlgeschlagen: https://www.bb-spiele.de/pokemonspezial/pokemon-30th-celebration-elite-trainer-box-en: 404 Client Error: Not Found for url: https://www.bb-spiele.de/pokemonspezial/pokemon-30th-celebration-elite-trainer-box-en"
+    },
+    {
+      "id": "pokeuri",
+      "name": "PokéUri",
+      "error": "429 Client Error: Too Many Requests for url: https://pokeuri.ch/collections/pre-order"
+    },
+    {
+      "id": "marogames",
+      "name": "MaRo Games",
+      "error": "429 Client Error: Too Many Requests for url: https://www.maro-shop.ch/collections/30th-celebration"
     },
     {
       "id": "galaxus",
@@ -98,24 +158,159 @@
       "error": "403 Client Error: Forbidden for url: https://www.galaxus.de/de/brand/pokemon-61223"
     },
     {
-      "id": "elitcg",
-      "name": "ELITCG",
-      "error": "423 Client Error: Locked for url: https://elitcg.com/collections/pre-order"
+      "id": "plugstars",
+      "name": "Plugstars",
+      "error": "429 Client Error: Too Many Requests for url: https://plugstarsath.com/collections/pokemon-tcg-30th-celebration"
     },
     {
-      "id": "kleineskarussell",
-      "name": "Kleines Karussell",
-      "error": "5/6 Produktseiten fehlgeschlagen: https://www.kleineskarussell.de/collections/pokemon/products/30-jahre-feier-ultra-premium-kollektion-nacht: 404 Client Error: Not Found for url: https://www.kleineskarussell.de/collections/pokemon/products/30-jahre-feier-ultra-premium-kollektion-nacht; https://www.kleineskarussell.de/products/30-feier-ultra-premium-kollektion-tag: 404 Client Error: Not Found for url: https://www.kleineskarussell.de/products/30-feier-ultra-premium-kollektion-tag; https://www.kleineskarussell.de/collections/pokemon/products/30th-celebration-ultra-premium-collection-day: 404 Client Error: Not Found for url: https://www.kleineskarussell.de/collections/pokemon/products/30th-celebration-ultra-premium-collection-day; https://www.kleineskarussell.de/collections/pokemon/products/30-feier-ultra-premium-kollektion-tag: 404 Client Error: Not Found for url: https://www.kleineskarussell.de/collections/pokemon/products/30-feier-ultra-premium-kollektion-tag; https://www.kleineskarussell.de/products/30-jahre-feier-ultra-premium-kollektion-nacht: 404 Client Error: Not Found for url: https://www.kleineskarussell.de/products/30-jahre-feier-ultra-premium-kollektion-nacht"
+      "id": "elitcg",
+      "name": "ELITCG",
+      "error": "429 Client Error: Too Many Requests for url: https://elitcg.com/collections/pre-order"
+    },
+    {
+      "id": "nikitastcg",
+      "name": "NikitasTCG",
+      "error": "429 Client Error: Too Many Requests for url: https://nikitastcg.com/"
+    },
+    {
+      "id": "amazingtoys",
+      "name": "AMAZINGTOYS",
+      "error": "403 Client Error: Forbidden for url: https://amazingtoys.ch/Neu/Sammelkarten/"
+    },
+    {
+      "id": "collectorexpert",
+      "name": "Collector Expert",
+      "error": "429 Client Error: Too Many Requests for url: https://collector-expert.de/collections/pokemon-karten"
+    },
+    {
+      "id": "catchemcards",
+      "name": "CatchemCards",
+      "error": "429 Client Error: Too Many Requests for url: https://www.catchemcards.de/collections/pokemon-spezialboxen-tins-sets"
+    },
+    {
+      "id": "nakamastore",
+      "name": "Nakama Store",
+      "error": "429 Client Error: Too Many Requests for url: https://nakama-store.de/search?q=30th&type=product"
+    },
+    {
+      "id": "webbaskartenecke",
+      "name": "Webbas Kartenecke",
+      "error": "429 Client Error: Too Many Requests for url: https://webbas-kartenecke.de/collections/pokemon-englisch"
+    },
+    {
+      "id": "cardclash",
+      "name": "CardClash",
+      "error": "429 Client Error: Too Many Requests for url: https://cardclash.de/collections/pokemon"
+    },
+    {
+      "id": "cardcollector",
+      "name": "Card Collector",
+      "error": "429 Client Error: Too Many Requests for url: https://card-collector.net/collections/pokemon"
+    },
+    {
+      "id": "crocuscards",
+      "name": "Crocus Cards",
+      "error": "429 Client Error: Too Many Requests for url: https://crocus-cards.de/collections/pokemon"
+    },
+    {
+      "id": "teamlunti",
+      "name": "Team Lunti",
+      "error": "429 Client Error: Too Many Requests for url: https://www.teamlunti.de/collections/pokemon"
+    },
+    {
+      "id": "cardgames24",
+      "name": "CardGames24",
+      "error": "429 Client Error: Too Many Requests for url: https://cardgames24.de/collections/pokemon-1"
+    },
+    {
+      "id": "playmaniac",
+      "name": "Play-Maniac",
+      "error": "429 Client Error: Too Many Requests for url: https://playmaniac.de/"
+    },
+    {
+      "id": "tobistoys",
+      "name": "Tobis Toys",
+      "error": "429 Client Error: Too Many Requests for url: https://tobistoys.de/collections/pokemon"
+    },
+    {
+      "id": "pushdichtcg",
+      "name": "PUSHDICH-TCG",
+      "error": "429 Client Error: Too Many Requests for url: https://www.pushdich-tcg.de/collections/all"
+    },
+    {
+      "id": "ollibaba",
+      "name": "Olli-Baba",
+      "error": "429 Client Error: Too Many Requests for url: https://www.olli-baba.de/collections/all"
     },
     {
       "id": "mocards",
       "name": "MoCards",
-      "error": "1/1 Produktseiten fehlgeschlagen: https://mocards.de/products/30-jahre-boosterbundle: 404 Client Error: Not Found for url: https://mocards.de/products/30-jahre-boosterbundle"
+      "error": "429 Client Error: Too Many Requests for url: https://mocards.de/collections/pokemon-tcg-1"
     },
     {
-      "id": "friendscollective",
-      "name": "Friends Collective",
-      "error": "1/1 Produktseiten fehlgeschlagen: https://friends-collective.site/order-preview/pokemon-30th-celebration-espeon-ultra-premium-collection-english-preorder: HTTPSConnectionPool(host='friends-collective.site', port=443): Read timed out. (read timeout=15)"
+      "id": "nikacards",
+      "name": "NiKa Cards",
+      "error": "429 Client Error: Too Many Requests for url: https://nikacards.de/collections/pokemon"
+    },
+    {
+      "id": "cardsuniques",
+      "name": "Cards-Uniques",
+      "error": "429 Client Error: Too Many Requests for url: https://www.cards-uniques.de/collections/pokemon"
+    },
+    {
+      "id": "fuhrioustc",
+      "name": "Fuhrious TC",
+      "error": "429 Client Error: Too Many Requests for url: https://fuhrious-tc.shop/collections/pokemon"
+    },
+    {
+      "id": "neweratcg",
+      "name": "New Era TCG",
+      "error": "429 Client Error: Too Many Requests for url: https://newera-tcg.shop/collections/pokemon"
+    },
+    {
+      "id": "lairos",
+      "name": "Lairo's Shop",
+      "error": "429 Client Error: Too Many Requests for url: https://lairos.shop/collections/pokemon"
+    },
+    {
+      "id": "racoonrises",
+      "name": "Racoon Rises",
+      "error": "429 Client Error: Too Many Requests for url: https://racoon-rises.com/collections/pokemon"
+    },
+    {
+      "id": "tcgsiegburg",
+      "name": "TCG-Siegburg",
+      "error": "429 Client Error: Too Many Requests for url: https://www.tcg-siegburg.de/collections/pokemon"
+    },
+    {
+      "id": "hallofgames",
+      "name": "Hall of Games TCG",
+      "error": "429 Client Error: Too Many Requests for url: https://hallofgamestcg.de/collections/pokemon"
+    },
+    {
+      "id": "glitchless",
+      "name": "Glitchless Game Store",
+      "error": "429 Client Error: Too Many Requests for url: https://glitchless.de/collections/pokemon"
+    },
+    {
+      "id": "popatcg",
+      "name": "PoPa TCG",
+      "error": "429 Client Error: Too Many Requests for url: https://popatcg.de/collections/pokemon"
+    },
+    {
+      "id": "trinketmage",
+      "name": "Trinket Mage",
+      "error": "429 Client Error: Too Many Requests for url: https://trinket-mage.eu/collections/pokemon"
+    },
+    {
+      "id": "spellbookcelle",
+      "name": "Spellbook Celle",
+      "error": "429 Client Error: Too Many Requests for url: https://spellbook-celle.de/"
+    },
+    {
+      "id": "coolupcards",
+      "name": "CoolUp Cards",
+      "error": "429 Client Error: Too Many Requests for url: https://coolupcards.com/search?q=Pokemon"
     },
     {
       "id": "galeria",
@@ -123,29 +318,34 @@
       "error": "403 Client Error: Forbidden for url: https://www.galeria.de/kinder/spielzeug/spiele-und-puzzles/gesellschaftsspiele-und-co"
     },
     {
-      "id": "rofu",
-      "name": "ROFU Kinderland",
-      "error": "403 Client Error: Forbidden for url: https://www.rofu.de/trend-themen/pokemon/"
-    },
-    {
-      "id": "otto",
-      "name": "OTTO",
-      "error": "4/8 Produktseiten fehlgeschlagen: https://www.otto.de/p/pokemon-sammelkarte-30th-celebration-booster-bundle-en-30-jahre-boosterpacks-CS08L20YR/: 400 Client Error: Bad Request for url: https://www.otto.de/p/pokemon-sammelkarte-30th-celebration-booster-bundle-en-30-jahre-boosterpacks-CS08L20YR; https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-anniversary-elite-trainer-box-englisch-30-jahre-en-jubilaeumsbox-mit-9-boostern-nidorina-promokarte-und-zubehoer-CS02LW0EM/: 400 Client Error: Bad Request for url: https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-anniversary-elite-trainer-box-englisch-30-jahre-en-jubilaeumsbox-mit-9-boostern-nidorina-promokarte-und-zubehoer-CS02LW0EM; https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-anniversary-elite-trainer-box-englisch-30-jahre-en-jubilaeumsbox-mit-9-boostern-nidorina-promokarte-und-zubehoer-CS08L20YQ/: 400 Client Error: Bad Request for url: https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-anniversary-elite-trainer-box-englisch-30-jahre-en-jubilaeumsbox-mit-9-boostern-nidorina-promokarte-und-zubehoer-CS08L20YQ; https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-celebration-ultra-premium-collection-S0VLI0C2/: 400 Client Error: Bad Request for url: https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-celebration-ultra-premium-collection-S0VLI0C2"
+      "id": "tcgfundgrube",
+      "name": "TCG Fundgrube",
+      "error": "429 Client Error: Too Many Requests for url: https://tcg-fundgrube.de/collections/pokemon-englisch"
     },
     {
       "id": "cardbuddys",
       "name": "CardBuddys",
-      "error": "2/3 Produktseiten fehlgeschlagen: https://cardbuddys.de/products/30th-celebration-pokemon-center-elite-trainer-box-en: 429 Client Error: Too Many Requests for url: https://cardbuddys.de/products/30th-celebration-pokemon-center-elite-trainer-box-en; https://cardbuddys.de/products/30th-celebration-elite-trainer-box-en: 429 Client Error: Too Many Requests for url: https://cardbuddys.de/products/30th-celebration-elite-trainer-box-en"
+      "error": "429 Client Error: Too Many Requests for url: https://cardbuddys.de/search?q=30th&type=product"
+    },
+    {
+      "id": "pokeherze",
+      "name": "PokeHerze",
+      "error": "429 Client Error: Too Many Requests for url: https://pokeherze.de/collections/pokemon-englisch"
+    },
+    {
+      "id": "eternalgame",
+      "name": "EternalGame",
+      "error": "429 Client Error: Too Many Requests for url: https://eternalgame.de/collections/pokemon-collections-englisch"
     },
     {
       "id": "cardcosmos",
       "name": "cardcosmos",
-      "error": "3/3 Produktseiten fehlgeschlagen: https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch: 429 Client Error: Too Many Requests for url: https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch; https://cardcosmos.de/products/pokemon-30th-celebration-elite-trainer-box-englisch: 429 Client Error: Too Many Requests for url: https://cardcosmos.de/products/pokemon-30th-celebration-elite-trainer-box-englisch; https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-englisch: 429 Client Error: Too Many Requests for url: https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-englisch"
+      "error": "429 Client Error: Too Many Requests for url: https://cardcosmos.de/collections/pokemon-karten-englisch"
     },
     {
-      "id": "dreamland_be",
-      "name": "DreamLand BE",
-      "error": "403 Client Error: Forbidden for url: https://www.dreamland.be/nl/c/gezelschapsspellen-en-puzzels/ruilkaarten/producten"
+      "id": "rofu",
+      "name": "ROFU Kinderland",
+      "error": "403 Client Error: Forbidden for url: https://www.rofu.de/trend-themen/pokemon/"
     },
     {
       "id": "bol_nl",
@@ -153,185 +353,195 @@
       "error": "403 Client Error: Forbidden for url: https://www.bol.com/nl/nl/l/pokemon-kaarten-2026/55042/75810/"
     },
     {
+      "id": "dreamland_be",
+      "name": "DreamLand BE",
+      "error": "403 Client Error: Forbidden for url: https://www.dreamland.be/nl/c/gezelschapsspellen-en-puzzels/ruilkaarten/producten"
+    },
+    {
       "id": "intertoys_nl",
       "name": "Intertoys NL",
       "error": "1/2 Produktseiten fehlgeschlagen: https://www.intertoys.nl/pokemon-tcg-30th-celebration-elite-trainer-box: 404 Client Error: Not Found for url: https://www.intertoys.nl/pokemon-tcg-30th-celebration-elite-trainer-box"
     },
     {
-      "id": "gatetothegames",
-      "name": "Gate to the Games",
-      "error": "HTTPSConnectionPool(host='www.gate-to-the-games.de', port=443): Read timed out. (read timeout=15)"
+      "id": "otto",
+      "name": "OTTO",
+      "error": "4/8 Produktseiten fehlgeschlagen: https://www.otto.de/p/pokemon-sammelkarte-30th-celebration-booster-bundle-en-30-jahre-boosterpacks-CS08L20YR/: 400 Client Error: Bad Request for url: https://www.otto.de/p/pokemon-sammelkarte-30th-celebration-booster-bundle-en-30-jahre-boosterpacks-CS08L20YR; https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-anniversary-elite-trainer-box-englisch-30-jahre-en-jubilaeumsbox-mit-9-boostern-nidorina-promokarte-und-zubehoer-CS02LW0EM/: 400 Client Error: Bad Request for url: https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-anniversary-elite-trainer-box-englisch-30-jahre-en-jubilaeumsbox-mit-9-boostern-nidorina-promokarte-und-zubehoer-CS02LW0EM; https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-anniversary-elite-trainer-box-englisch-30-jahre-en-jubilaeumsbox-mit-9-boostern-nidorina-promokarte-und-zubehoer-CS08L20YQ/: 400 Client Error: Bad Request for url: https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-anniversary-elite-trainer-box-englisch-30-jahre-en-jubilaeumsbox-mit-9-boostern-nidorina-promokarte-und-zubehoer-CS08L20YQ; https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-celebration-ultra-premium-collection-S0VLI0C2/: 400 Client Error: Bad Request for url: https://www.otto.de/p/pokemon-sammelkarte-pokemon-tcg-30th-celebration-ultra-premium-collection-S0VLI0C2"
+    },
+    {
+      "id": "friendscollective",
+      "name": "Friends Collective",
+      "error": "1/1 Produktseiten fehlgeschlagen: https://friends-collective.site/order-preview/pokemon-30th-celebration-espeon-ultra-premium-collection-english-preorder: HTTPSConnectionPool(host='friends-collective.site', port=443): Read timed out. (read timeout=15)"
     }
   ],
   "shop_timings_ms": {
-    "nosticcards": 2175,
-    "outpostbrussels": 2783,
-    "spellenhuis": 545,
-    "rarecards": 4347,
-    "kingcards": 4373,
-    "cardsrfun": 4795,
-    "poketcgcenter": 660,
-    "cardcorner": 5508,
-    "geeksheaven": 6705,
-    "lichcards": 7069,
-    "bazaarofmagic": 4167,
-    "tcgviert": 4911,
-    "rossmann": 607,
-    "gildis": 5049,
-    "collgamers": 5160,
-    "gamesisland": 1561,
-    "hugendubel": 1296,
-    "tcgshop": 4481,
-    "spielekiste": 1155,
-    "rubygator": 9075,
-    "fantasiacards": 2299,
-    "kofuku": 2015,
-    "danihagebeuk": 11705,
-    "adventurecardz": 3753,
-    "breakthecase": 5650,
-    "crispycards": 5201,
-    "samycards": 1305,
-    "battlebear": 5246,
-    "hawaiicards": 2116,
-    "figurity": 1198,
-    "pokegeodude": 6213,
-    "cardcatcher": 7150,
-    "steeldack": 2185,
-    "escamon": 4495,
-    "balucards": 4356,
-    "cardstation": 964,
-    "twosleeve": 2408,
-    "karacardz": 6560,
-    "imperialcards": 7446,
-    "tcglove": 4686,
-    "varietycards": 4020,
-    "gemcards": 8839,
-    "feenturm": 8630,
-    "celestialgameshop": 7569,
-    "pokemonplug": 22500,
-    "brofessoreich": 1820,
-    "pokemontcgshop": 1988,
-    "novicgames": 8299,
-    "jungleworldtcg": 1627,
-    "pokelumina": 1685,
-    "battleofcards": 1519,
-    "mucollectibles": 1978,
-    "deichcards": 2235,
-    "fancycards24": 2297,
-    "rocketcardstore": 1446,
-    "ultracomix": 1198,
-    "toytreasure": 2432,
-    "duoshop": 220,
-    "kantokiosk": 1716,
-    "moonshadow": 2063,
-    "sapphirecards": 12535,
-    "tradingtoys": 1522,
-    "lakecards": 456,
-    "starzcollectibles": 1152,
-    "hartfelder": 1541,
-    "ideeundspiel": 1030,
-    "saturn": 743,
-    "pokestorm": 710,
-    "peeronline": 1471,
-    "pokestop": 1343,
-    "kartenbucht": 855,
-    "pokeking": 1410,
-    "yonkotcg": 1596,
-    "spieles": 2525,
-    "tcgshopmoers": 1290,
-    "mediamarkt": 2730,
-    "pokebrixx": 2245,
-    "ccncards": 648,
-    "kaufland": 727,
-    "pruckiscards": 2403,
-    "keepseven": 495,
-    "boosterisland": 2387,
-    "mayenerfantasyland": 1493,
-    "pokesynek": 1247,
-    "exclusivecardvault": 783,
-    "nettoonline": 1782,
-    "bbspiele": 2300,
-    "krakencards": 81,
-    "pokeprinz": 1348,
-    "akihabaratcg": 1843,
-    "pokeroom": 2292,
-    "akashicards": 3033,
-    "kingbreaktcg": 3504,
-    "epicpanda": 4281,
-    "bayoupokefamily": 4847,
-    "pokeuri": 1583,
-    "playingcards": 8731,
-    "sealedcardzz": 9612,
-    "amazingtoys": 1882,
-    "mentastore": 8196,
-    "xzone": 5969,
-    "galaxus": 205,
-    "elitcg": 231,
-    "pokecado": 6422,
-    "tcgnexus": 931,
-    "kleineskarussell": 11982,
-    "nikitastcg": 1440,
-    "catchemcards": 1307,
-    "nakamastore": 1236,
-    "collectorexpert": 2217,
-    "marogames": 7145,
-    "webbaskartenecke": 1950,
-    "drachenheld": 1657,
-    "plugstars": 3730,
-    "cardclash": 2285,
-    "cardcollector": 1590,
-    "crocuscards": 1816,
-    "playmaniac": 425,
-    "bulkparadise": 1779,
-    "teamlunti": 1761,
-    "cardgames24": 2038,
-    "tobistoys": 1606,
-    "innventory": 2458,
-    "pushdichtcg": 2378,
-    "nikacards": 2039,
-    "ollibaba": 1491,
-    "cardsuniques": 1306,
-    "comicattack": 4766,
-    "mocards": 1980,
-    "neweratcg": 1192,
-    "lairos": 1218,
-    "racoonrises": 1572,
-    "fuhrioustc": 2367,
-    "popatcg": 1796,
-    "tcgsiegburg": 997,
-    "hallofgames": 1322,
-    "friendscollective": 17144,
-    "goblinsgnomes": 626,
-    "animany": 201,
-    "galeria": 151,
-    "glitchless": 1023,
-    "spellbookcelle": 553,
-    "cardtree": 606,
-    "rofu": 789,
-    "trinketmage": 1875,
-    "pokeherze": 1926,
-    "eternalgame": 1439,
-    "tcgfundgrube": 2237,
-    "coolupcards": 2597,
-    "pokeice": 278,
+    "nosticcards": 2855,
+    "outpostbrussels": 3441,
+    "spellenhuis": 466,
+    "rarecards": 5686,
+    "cardcorner": 5855,
+    "poketcgcenter": 447,
+    "kingcards": 6163,
+    "cardsrfun": 7949,
+    "lichcards": 9826,
+    "geeksheaven": 10112,
+    "tcgviert": 6759,
+    "gildis": 7675,
+    "bazaarofmagic": 7743,
+    "gamesisland": 1682,
+    "rossmann": 786,
+    "rubygator": 11956,
+    "hugendubel": 1188,
+    "collgamers": 7146,
+    "spielekiste": 710,
+    "tcgshop": 5493,
+    "fantasiacards": 2820,
+    "kofuku": 3755,
+    "adventurecardz": 4255,
+    "battlebear": 4826,
+    "danihagebeuk": 15771,
+    "samycards": 1992,
+    "crispycards": 6585,
+    "hawaiicards": 2362,
+    "breakthecase": 7830,
+    "cardcatcher": 5128,
+    "figurity": 624,
+    "pokegeodude": 5077,
+    "escamon": 4416,
+    "steeldack": 1577,
+    "balucards": 4219,
+    "cardstation": 1513,
+    "twosleeve": 5280,
+    "imperialcards": 7461,
+    "karacardz": 7095,
+    "celestialgameshop": 5347,
+    "feenturm": 10701,
+    "varietycards": 6034,
+    "gemcards": 11493,
+    "brofessoreich": 3413,
+    "jungleworldtcg": 1424,
+    "tcglove": 7840,
+    "pokemontcgshop": 3912,
+    "pokemonplug": 29497,
+    "pokelumina": 4669,
+    "novicgames": 11684,
+    "battleofcards": 3551,
+    "mucollectibles": 4826,
+    "sapphirecards": 17052,
+    "deichcards": 5138,
+    "ultracomix": 946,
+    "rocketcardstore": 2042,
+    "fancycards24": 3383,
+    "duoshop": 382,
+    "kantokiosk": 2105,
+    "toytreasure": 3156,
+    "moonshadow": 3193,
+    "lakecards": 821,
+    "pokestop": 297,
+    "hartfelder": 2043,
+    "tradingtoys": 2628,
+    "ideeundspiel": 1592,
+    "starzcollectibles": 2083,
+    "peeronline": 1672,
+    "spieles": 1454,
+    "pokebrixx": 154,
+    "saturn": 888,
+    "yonkotcg": 329,
+    "pruckiscards": 379,
+    "pokestorm": 586,
+    "ccncards": 136,
+    "nettoonline": 145,
+    "tcgshopmoers": 910,
+    "kartenbucht": 1092,
+    "pokeking": 1140,
+    "kaufland": 590,
+    "pokesynek": 300,
+    "akashicards": 519,
+    "keepseven": 1247,
+    "exclusivecardvault": 1187,
+    "pokeprinz": 527,
+    "mediamarkt": 3425,
+    "bayoupokefamily": 550,
+    "kleineskarussell": 590,
+    "boosterisland": 2861,
+    "mayenerfantasyland": 2756,
+    "krakencards": 292,
+    "akihabaratcg": 2005,
+    "sealedcardzz": 131,
+    "kingbreaktcg": 140,
+    "mentastore": 52,
+    "pokecado": 63,
+    "bbspiele": 3141,
+    "pokeuri": 246,
+    "marogames": 250,
+    "galaxus": 132,
+    "plugstars": 60,
+    "elitcg": 119,
+    "nikitastcg": 70,
+    "amazingtoys": 479,
+    "collectorexpert": 148,
+    "catchemcards": 206,
+    "nakamastore": 164,
+    "webbaskartenecke": 143,
+    "cardclash": 161,
+    "tcgnexus": 782,
+    "cardcollector": 124,
+    "crocuscards": 384,
+    "pokeroom": 2268,
+    "teamlunti": 299,
+    "drachenheld": 1160,
+    "cardgames24": 269,
+    "playmaniac": 417,
+    "tobistoys": 1098,
+    "playingcards": 5907,
+    "epicpanda": 5146,
+    "pushdichtcg": 1227,
+    "innventory": 3271,
+    "ollibaba": 765,
+    "bulkparadise": 4233,
+    "xzone": 5626,
+    "mocards": 636,
+    "nikacards": 790,
+    "cardsuniques": 235,
+    "fuhrioustc": 41,
+    "neweratcg": 73,
+    "lairos": 70,
+    "racoonrises": 85,
+    "tcgsiegburg": 151,
+    "hallofgames": 215,
+    "glitchless": 185,
+    "popatcg": 274,
+    "trinketmage": 92,
+    "spellbookcelle": 178,
+    "coolupcards": 168,
+    "galeria": 196,
+    "animany": 297,
+    "goblinsgnomes": 563,
+    "tcgfundgrube": 151,
+    "cardbuddys": 155,
+    "cardtree": 664,
+    "pokeherze": 149,
+    "eternalgame": 135,
+    "cardcosmos": 150,
+    "rofu": 640,
+    "pokeice": 365,
+    "smythstoys": 395,
+    "comicattack": 5635,
+    "smythstoys_nl": 155,
+    "lotticards": 561,
+    "bol_nl": 274,
     "magicfeel": 968,
-    "otto": 2462,
-    "cardbuddys": 2407,
-    "cardcosmos": 2368,
-    "smythstoys": 327,
-    "dreamland_be": 243,
-    "smythstoys_nl": 349,
-    "bol_nl": 375,
-    "kingjouet_fr": 391,
-    "lotticards": 601,
-    "bilka_dk": 404,
-    "foetex_dk": 514,
-    "br_dk": 609,
-    "webhallen_se": 859,
-    "outland_no": 766,
-    "intertoys_nl": 1401,
-    "verkkokauppa_fi": 2069,
-    "prisma_fi": 2326,
-    "gatetothegames": 15543
+    "dreamland_be": 339,
+    "foetex_dk": 494,
+    "kingjouet_fr": 502,
+    "br_dk": 512,
+    "bilka_dk": 676,
+    "intertoys_nl": 1220,
+    "otto": 2237,
+    "outland_no": 463,
+    "webhallen_se": 920,
+    "gatetothegames": 2593,
+    "verkkokauppa_fi": 2056,
+    "prisma_fi": 2859,
+    "friendscollective": 15822
   }
 }
