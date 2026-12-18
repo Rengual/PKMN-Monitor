@@ -4,7 +4,7 @@ from collections import Counter
 from copy import deepcopy
 from urllib.parse import urlsplit, urlunsplit
 
-CATALOG_VERSION = 12
+CATALOG_VERSION = 13
 SET_ID = "pokemon-tcg-30th-celebration"
 SET_NAME = "Pokémon TCG: 30th Celebration"
 LORCANA_SET_ID = "lorcana-into-the-inkdark"
@@ -97,13 +97,10 @@ def classify_lorcana_product(title, url=""):
         return None
     if not re.search(r"\bcollector[ -]booster\b", text):
         return None
+    # Monitor only the linked Collector Booster Display (12 packs) for now.
+    # Individual Collector Booster Packs and other Lorcana products are out of scope.
     if re.search(r"\b(?:display|box)\b|\b12\s*(?:boosters?|packs?)\b", text):
-        return {"id": "COLLECTOR_BOOSTER_BOX", "name": "Collector Booster Box"}
-    if re.search(r"\b(?:pack|single|1\s*booster)\b", text):
-        return {"id": "COLLECTOR_BOOSTER_PACK", "name": "Collector Booster Pack"}
-    # Retailer product pages commonly omit the word "pack" for a single booster.
-    if re.search(r"\bcollector[ -]booster\b", _match_text(title)) and not re.search(r"\b(?:case|display|box)\b", text):
-        return {"id": "COLLECTOR_BOOSTER_PACK", "name": "Collector Booster Pack"}
+        return {"id": "COLLECTOR_BOOSTER_BOX", "name": "Collector Booster Display"}
     return None
 
 
