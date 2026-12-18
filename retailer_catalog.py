@@ -126,7 +126,12 @@ CORE_SHOPS = [{'id': 'cardsrfun',
   'fallback_discoveries': ['/sitemap.xml', '/sitemap_index.xml']}]
 
 
-ALL_PROSPECTS = [{'id': 'rossmann',
+ALL_PROSPECTS = [
+ {'id': 'bubu',
+  'name': 'Bu-Bu',
+  'base': 'https://bu-bu.de',
+  'discovery': '/shop/item/4005555051169/disney-lorcana-tcg-into-the-inkdark-collector-booster-display-mit-12-collector-booster-packs-englisch',
+  'prospect_discoveries': [{'path': '/shop/item/4005555051169/disney-lorcana-tcg-into-the-inkdark-collector-booster-display-mit-12-collector-booster-packs-englisch'}]},{'id': 'rossmann',
   'name': 'ROSSMANN',
   'base': 'https://www.rossmann.de',
   'discovery': '/de/alle-marken/amigo/c/online-dachmarke_5549699?pageIndex=0',
