@@ -4,7 +4,7 @@ from collections import Counter
 from copy import deepcopy
 from urllib.parse import urlsplit, urlunsplit
 
-CATALOG_VERSION = 13
+CATALOG_VERSION = 14
 SET_ID = "pokemon-tcg-30th-celebration"
 SET_NAME = "Pokémon TCG: 30th Celebration"
 LORCANA_SET_ID = "lorcana-into-the-inkdark"
@@ -93,13 +93,13 @@ def contains_non_pokemon_franchise(title, url=""):
 
 def classify_lorcana_product(title, url=""):
     text = _match_text(f"{title} {url}")
-    if not re.search(r"\binto[ -]the[ -]inkdark\b", text):
-        return None
-    if not re.search(r"\bcollector[ -]booster\b", text):
-        return None
-    # Monitor only the linked Collector Booster Display (12 packs) for now.
-    # Individual Collector Booster Packs and other Lorcana products are out of scope.
-    if re.search(r"\b(?:display|box)\b|\b12\s*(?:boosters?|packs?)\b", text):
+    # Retailers may call this same sealed product "Collector Booster Display",
+    # "Collector Booster Box", or simply "Booster Box".
+    # Individual boosters and all other Lorcana products remain out of scope.
+    is_collector_booster = bool(re.search(r"\\bcollector[ -]booster\\b", text))
+    is_booster_box = bool(re.search(r"\\bbooster[ -]?box\\b", text))
+    is_display = bool(re.search(r"\\bdisplay\\b|\\b12\\s*(?:boosters?|packs?)\\b", text))
+    if (is_collector_booster and (is_display or re.search(r"\\bbox\\b", text))) or is_booster_box:
         return {"id": "COLLECTOR_BOOSTER_BOX", "name": "Collector Booster Display"}
     return None
 
